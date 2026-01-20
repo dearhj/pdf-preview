@@ -1,0 +1,74 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'com.hcn.autouserguide'
+    compileSdk {
+        version = release(36)
+    }
+
+    defaultConfig {
+        applicationId "com.hcn.autouserguide"
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        //调试时或者有单独更新APK时候使用，发版本集成到系统，不需要签名,由Android.mk签名
+        MT8163 {
+            keyAlias 'hcnrd'
+            keyPassword 'hcnrd123'
+            storeFile file('./signature/platform_8163.jks')
+            storePassword 'hcnrd123'
+        }
+        UIS8581 {
+            keyAlias 'hcnrd'
+            keyPassword 'hcnrd123'
+            storeFile file('./signature/platform_8581.jks')
+            storePassword 'hcnrd123'
+        }
+        AC8257 {
+            keyAlias 'hcnrd'
+            keyPassword 'hcnrd123'
+            storeFile file('./signature/platform_8257.jks')
+            storePassword 'hcnrd123'
+        }
+        AC8227L {
+            keyAlias 'hcnrd'
+            keyPassword 'hcnrd123'
+            storeFile file('./signature/platform_8227.jks')
+            storePassword 'hcnrd123'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.MT8163
+        }
+
+        debug {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.AC8257
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+//    implementation fileTree(include: ['*.aar'], dir: 'libs')
+    implementation libs.appcompat
+    implementation libs.material
+    implementation project(':android-pdf-view')
+}

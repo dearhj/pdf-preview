@@ -1,0 +1,11 @@
+<resources>
+
+    <style name="Base.Theme.PdfView" parent="Theme.AppCompat.Light.NoActionBar" />
+
+    <style name="Theme.AutoUserGuide" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowFrame">@null</item>
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+</resources>
